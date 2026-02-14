@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meng, Happy Heart's Day 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #ade8f4; /* 🩵 color */
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 2.5em;
+    color: #023e8a;
+    display: none; /* Show after envelope opens */
+  }
+
+  .container {
+    text-align: center;
+    z-index: 10;
+  }
+
+  #message {
+    margin-top: 20px;
+    font-size: 1.2em;
+    color: #03045e;
+    display: none;
+    text-align: center;
+  }
+
+  .image-container {
+    margin-top: 20px;
+    display: none;
+    max-width: 90%;
+    text-align: center;
+  }
+  .image-container img {
+    width: 100%;
+    border-radius: 20px;
+    margin-top: 15px;
+    display: none; /* initially hidden */
+  }
+
+  button {
+    background-color: #0077b6;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.2em;
+    border-radius: 15px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+    display: none; /* initially hidden */
+  }
+  button:hover {
+    background-color: #0096c7;
+  }
+
+  /* Floating & falling hearts */
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    transform: rotate(45deg);
+    animation: fall linear infinite;
+    z-index: 1;
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+  }
+  .heart::before { top: -10px; left: 0; }
+  .heart::after { left: 10px; top: 0; }
+
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+
+  @media(max-width:600px){
+    h1 { font-size:2em; margin-top: 15px; }
+    #message { font-size: 1em; }
+    button { font-size: 1em; padding: 10px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Envelope image -->
+  <img src="envelope.jpg" alt="Envelope" id="envelope-img" onclick="openEnvelope()" style="width:150px; cursor:pointer; border-radius:8px; box-shadow:0 5px 15px rgba(0,0,0,0.2); margin:50px auto; transition: transform 0.5s;">
+
+  <h1 id="title">Meng, Happy Heart's Day 💖</h1>
+
+  <div id="message">
+    <p>You make my heart smile every day. Being with you is my favorite thing. I love every moment we share. My heart is happiest with you.</p>
+  </div>
+
+  <div class="image-container" id="images">
+    <img src="pic1.jpg" alt="pic1">
+    <img src="pic2.jpg" alt="pic2">
+    <img src="pic3.jpg" alt="pic3">
+    <img src="pic4.jpg" alt="pic4">
+  </div>
+
+  <button id="nextBtn" onclick="showNextImage()">Next 💖</button>
+</div>
+
+<!-- Background music -->
+<audio id="bg-music" loop>
+  <source src="your-song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const envelopeImg = document.getElementById('envelope-img');
+  const title = document.getElementById('title');
+  const message = document.getElementById('message');
+  const imagesContainer = document.getElementById('images');
+  const slides = imagesContainer.querySelectorAll('img');
+  const nextBtn = document.getElementById('nextBtn');
+  const music = document.getElementById('bg-music');
+
+  let currentImage = -1; // start before first image
+
+  function openEnvelope() {
+    envelopeImg.style.transform = 'scale(0)';
+    setTimeout(() => {
+      envelopeImg.style.display = 'none';
+      title.style.display = 'block';
+      message.style.display = 'block';
+      imagesContainer.style.display = 'block';
+      nextBtn.style.display = 'inline-block'; // show next button
+      music.play();
+    }, 500);
+  }
+
+  function showNextImage() {
+    // hide all images first
+    slides.forEach(img => img.style.display = 'none');
+    currentImage++;
+    if(currentImage < slides.length){
+      slides[currentImage].style.display = 'block';
+    } else {
+      nextBtn.style.display = 'none'; // hide button after last image
+    }
+  }
+
+  // Floating & falling hearts
+  function createHearts() {
+    const colors = ['#ade8f4','white']; // 🩵 and 🤍
+    for(let i=0; i<120; i++){
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+      const size = 10 + Math.random()*20;
+      heart.style.width = heart.style.height = size + 'px';
+      heart.style.borderRadius = '3px';
+      document.body.appendChild(heart);
+    }
+  }
+  createHearts();
+</script>
+
+</body>
+</html>
